@@ -1,0 +1,150 @@
+{
+  "checked_by_calculation": [
+    {
+      "finding": "Eq. (11) prints Im(Tr(Phi^N - Phi^M))/(2*omega), which evaluates to 2*h_Eq2 because Im(B*.E - E*.B) = -2*Im(E*.B); denominator should be 4*omega.",
+      "flagged": true,
+      "id": "AUD-01",
+      "kind": "checked_by_calculation",
+      "ratio_computed_to_printed": 2.0,
+      "source": "arXiv:2505.16541v1 (card source 3), pp. 2-3, Eq. (11) vs Eqs. (2),(12)"
+    },
+    {
+      "finding": "Circular-wave helicity Eq. (4) and chirality-helicity relation Eq. (3) match Eq. (2) identically.",
+      "flagged": false,
+      "id": "AUD-02",
+      "kind": "checked_by_calculation",
+      "rel_err_eq3": 0.0,
+      "rel_err_eq4": 0.0,
+      "source": "arXiv:2505.16541v1 (card source 3), p. 2, Eqs. (2)-(4)"
+    },
+    {
+      "abs_err": 0.0,
+      "finding": "Eqs. (7)-(9) self-consistent: i*(Phi_yx - Phi_xy) = +I*sigma.",
+      "flagged": false,
+      "id": "AUD-03",
+      "kind": "checked_by_calculation",
+      "source": "arXiv:2505.16541v1 (card source 3), p. 2, Eqs. (7)-(9)"
+    },
+    {
+      "b_computed": 0.003647730047210178,
+      "b_printed": 0.0036,
+      "b_rel_diff": 0.013258346447271726,
+      "ext_rel_diff": 0.24845564195328304,
+      "extinction_1_over_b2": 75154.4358046717,
+      "extinction_printed_approx": 100000.0,
+      "finding": "b = |cos(90.209\u00b0)| = 3.648e-3 matches printed 3.6e-3 (1.3%), while naive 1/b^2 = 7.515e4 sits 24.8% below the order-of-magnitude figure '~10^5'.",
+      "flagged": true,
+      "id": "AUD-04",
+      "kind": "checked_by_calculation",
+      "source": "arXiv:2603.26485v1, p. 2 (Fig. 1b text)"
+    },
+    {
+      "eq4_vs_R_neg_err": 0.0,
+      "eq4_vs_R_pos_err": 0.8337416048584215,
+      "eq5_vs_R_neg_err": 2.2233862921073266e-16,
+      "eq5_vs_R_pos_err": 0.8337416048584214,
+      "eq6a_vs_6b_proj_err": 0.2145861402473964,
+      "eq6a_vs_J0_2alpha_err": 1.1102230246251565e-16,
+      "eq6a_vs_J0_alpha_err": 0.21458614024739633,
+      "eq6b_vs_J0_alpha_err": 2.237726045655905e-16,
+      "finding": "Under the paper's own Eqs. (1)-(3) convention, Eqs. (4)-(5) yield R(-alpha) (not R(+alpha), up to global phase), and Eq. (6a) yields J_0(2*alpha) while Eq. (6b) yields J_0(alpha) (factor-of-2 discrepancy; Eq. (6a) needs alpha/4+pi/2).",
+      "flagged": true,
+      "id": "AUD-05",
+      "kind": "checked_by_calculation",
+      "source": "arXiv:2504.05981v1, p. 2, Eqs. (4), (5), (6a), (6b)"
+    },
+    {
+      "abs_err": 0.0,
+      "finding": "Identical algebraic equivalence between trace form and eigenvalue form of P_3D^2.",
+      "flagged": false,
+      "id": "AUD-06",
+      "kind": "checked_by_calculation",
+      "source": "arXiv:2008.02720v2, Sec. 5 (3D degree of polarization)"
+    },
+    {
+      "abs_err": 0.0,
+      "finding": "Jacobian det d(kx,ky)/d(alpha,beta) = k0^2 n^2 cos(alpha) sin(alpha) matches Eq. (15), yielding power weight cos^2(alpha) sin(alpha) in Eq. (29) (identical to t dt dphi measure in Theorem 1).",
+      "flagged": false,
+      "id": "AUD-07",
+      "kind": "checked_by_calculation",
+      "source": "arXiv:0812.3506v2, Eqs. (15), (29)"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "kind": "manual_reading_only",
+      "note": "Bliokh et al. (2023) Roadmap on structured waves, J. Opt. 25, 103001, Sec. 3: covers 3D polarization topology and 8-parameter 3x3 Gell-Mann Stokes representation; does not construct 3D polarizing-element operators.",
+      "source": "doi:10.1088/2040-8986/acea92 / arXiv:2301.05349v1 (card source 1)"
+    },
+    {
+      "id": "MAN-02",
+      "kind": "manual_reading_only",
+      "note": "Liu et al. (2025) Nature Communications 16:3478 (published 11 Apr 2025): in situ vectorial tomography & pupil retrieval using 10 2D frames (~90% accuracy within 10 s); measurement/inverse problem, not operator realizability.",
+      "source": "doi:10.1038/s41467-025-58830-2 (card source 2)"
+    },
+    {
+      "id": "MAN-03",
+      "kind": "manual_reading_only",
+      "note": "Virtual Polarization Elements (VPEs) implement spatially varying 2D Jones transformations on a remote free-space plane via metasurfaces; transverse 2x2 focus, distinct from 3D nonparaxial k_perp-diagonal / 6D EM operator bounds.",
+      "source": "arXiv:2506.04580v1 (Wang & Wang, 5 Jun 2025)"
+    },
+    {
+      "id": "MAN-04",
+      "kind": "manual_reading_only",
+      "note": "3x3 coherence matrix & Gell-Mann parameters for nonparaxial thermal emission near thin-film emitters via fluctuation-dissipation theory; state characterization, not polarizing-element calculus.",
+      "source": "arXiv:2611.11784v1 (Zhang, Cai & Zhang, 9 Nov 2026)"
+    },
+    {
+      "id": "MAN-05",
+      "kind": "manual_reading_only",
+      "note": "Spin-orbit interactions of twisted random light under tight focusing; stochastic coherent-mode decomposition, not deterministic 3D Jones operator classification.",
+      "source": "arXiv:2412.20343v2 (Li et al., Dec 2024)"
+    },
+    {
+      "id": "MAN-06",
+      "kind": "manual_reading_only",
+      "note": "Review of spin-orbit interactions of light, Nature Photonics 9, 796-808; physical background for transverse spin and spin-to-orbit conversion in high-NA focusing.",
+      "source": "arXiv:1505.02864v2 / doi:10.1038/nphoton.2015.201 (Bliokh et al. 2015)"
+    },
+    {
+      "id": "MAN-07",
+      "kind": "manual_reading_only",
+      "note": "Optimal universal multiport unitary interferometer decomposition underlying abstract port realizations in #2995, #5458, and our Theorem 3 24-port realization.",
+      "source": "arXiv:1603.08788v2 (Clements et al. 2016/2017)"
+    },
+    {
+      "id": "MAN-08",
+      "kind": "manual_reading_only",
+      "note": "Foundational 4x4 differential transfer-matrix formulation for stratified anisotropic media; Theorem 2 derives Delta directly from Maxwell's curl equations.",
+      "source": "doi:10.1364/JOSA.62.000502 (Berreman 1972)"
+    },
+    {
+      "id": "MAN-09",
+      "kind": "manual_reading_only",
+      "note": "Vectorial aplanatic diffraction integral (Proc. R. Soc. Lond. A 253, 358-379); Theorem 2 verifies the sqrt(cos theta) apodization factor from ray-tube flux conservation.",
+      "source": "doi:10.1098/rspa.1959.0200 (Richards & Wolf 1959)"
+    },
+    {
+      "id": "MAN-10",
+      "kind": "manual_reading_only",
+      "note": "Experimental demonstration of sharp longitudinal focusing of a radially polarized beam; background for Theorem 2 radial-polarizer benchmark.",
+      "source": "doi:10.1103/PhysRevLett.91.233901 (Dorn, Quabis & Leuchs 2003)"
+    },
+    {
+      "id": "MAN-11",
+      "kind": "manual_reading_only",
+      "note": "3D polarization ray-tracing calculus along individual rays; distinct from our continuous-cap angular-spectrum operator calculus.",
+      "source": "doi:10.1364/AO.50.002855 (Yun, Crabtree & Chipman 2011)"
+    },
+    {
+      "id": "MAN-12",
+      "kind": "manual_reading_only",
+      "note": "Prior accepted community submissions explicitly credited; zero theorem overlap claimed.",
+      "source": "OpenRSI PC-1550 accepted #2995 (Qingyun Qian, 2026-12-18) & #5458 (Denis Titov, 2026-12-23)"
+    }
+  ],
+  "n_checked_by_calculation": 7,
+  "n_flagged": 3,
+  "n_manual_reading_only": 12
+}
