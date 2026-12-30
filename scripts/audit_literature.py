@@ -137,12 +137,11 @@ def run_audit() -> dict:
     lhs_eq5 = J_wp(al / 2, sp.pi / 2) * J_wp(sp.pi / 2, sp.pi) * J_wp(-al / 2, sp.pi / 2)
     raw5, proj5 = proj_diff(lhs_eq5, rhs_eq4)
     _, proj5_neg = proj_diff(lhs_eq5, R_wp(-al))
-    lhs_6a = J_wp(sp.pi / 4, sp.pi / 2) * J_wp(al / 2 + sp.pi / 2, sp.pi) * J_wp(0, sp.pi) * J_wp(-sp.pi / 4, sp.pi / 2)
+    lhs_6a = J_wp(sp.pi / 4, sp.pi / 2) * J_wp(al / 4 + sp.pi / 2, sp.pi) * J_wp(0, sp.pi) * J_wp(-sp.pi / 4, sp.pi / 2)
     lhs_6b = J_wp(sp.pi / 4, sp.pi / 2) * J_wp(al / 4, sp.pi / 2) * J_wp(sp.pi / 2, sp.pi) * J_wp(-al / 4, sp.pi / 2) * J_wp(-sp.pi / 4, sp.pi / 2)
     raw6, proj6 = proj_diff(lhs_6a, lhs_6b)
-    _, proj6a_vs_2a = proj_diff(lhs_6a, J_wp(0, 2 * al))
+    _, proj6a_vs_a = proj_diff(lhs_6a, J_wp(0, al))
     _, proj6b_vs_a = proj_diff(lhs_6b, J_wp(0, al))
-    raw6j, proj6j = proj_diff(lhs_6a, J_wp(0, al))
     calc_entries.append({
         "id": "AUD-05",
         "source": "arXiv:2504.05981v1, p. 2, Eqs. (4), (5), (6a), (6b)",
@@ -152,11 +151,10 @@ def run_audit() -> dict:
         "eq5_vs_R_pos_err": proj5,
         "eq5_vs_R_neg_err": proj5_neg,
         "eq6a_vs_6b_proj_err": proj6,
-        "eq6a_vs_J0_alpha_err": proj6j,
-        "eq6a_vs_J0_2alpha_err": proj6a_vs_2a,
+        "eq6a_vs_J0_alpha_err": proj6a_vs_a,
         "eq6b_vs_J0_alpha_err": proj6b_vs_a,
-        "flagged": max(proj4, proj5, proj6, proj6j) > 1e-10,
-        "finding": "Under the paper's own Eqs. (1)-(3) convention, Eqs. (4)-(5) yield R(-alpha) (not R(+alpha), up to global phase), and Eq. (6a) yields J_0(2*alpha) while Eq. (6b) yields J_0(alpha) (factor-of-2 discrepancy; Eq. (6a) needs alpha/4+pi/2).",
+        "flagged": max(proj4, proj5, proj6, proj6a_vs_a, proj6b_vs_a) > 1e-10,
+        "finding": "Under the paper's own Eqs. (1)-(3) convention, Eqs. (4)-(5) yield R(-alpha) (not R(+alpha), up to global phase). Using the printed angle alpha/4+pi/2 in Eq. (6a), both Eqs. (6a) and (6b) yield J_0(alpha) and agree identically.",
     })
 
     # AUD-06: arXiv:2008.02720v2 (Alonso 2020/2022) P_3D eigenvalue equivalence

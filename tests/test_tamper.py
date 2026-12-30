@@ -160,7 +160,7 @@ def run_all_tests() -> None:
     aud = json.load(open(DATA / "audit_report.json"))
     a01 = [e for e in aud["checked_by_calculation"] if e["id"] == "AUD-01"][0]
     a05 = [e for e in aud["checked_by_calculation"] if e["id"] == "AUD-05"][0]
-    check("T33_audit_dynamic_flags", aud["n_checked_by_calculation"] == 7 and aud["n_flagged"] == 3 and abs(a01["ratio_computed_to_printed"] - 2.0) < 1e-12 and a05["eq6a_vs_J0_2alpha_err"] < 1e-12)
+    check("T33_audit_dynamic_flags", aud["n_checked_by_calculation"] == 7 and aud["n_flagged"] == 3 and abs(a01["ratio_computed_to_printed"] - 2.0) < 1e-12 and a05["eq6a_vs_6b_proj_err"] < 1e-12 and a05["eq6a_vs_J0_alpha_err"] < 1e-12 and a05["eq6b_vs_J0_alpha_err"] < 1e-12 and a05["eq4_vs_R_pos_err"] > 0.5 and a05["eq4_vs_R_neg_err"] < 1e-12)
 
     # --- SHA-256 manifest tamper tests (using isolated tempdir copy!) ---
     with tempfile.TemporaryDirectory() as td:
